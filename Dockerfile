@@ -19,7 +19,6 @@ COPY --from=surnet/alpine-wkhtmltopdf:3.22.0-024b2b2-small /bin/wkhtmltopdf /usr
 RUN apk update --no-cache && \
     apk upgrade --no-cache && \
     apk add --no-cache \
-        aws-cli \
         libxrender \
         fontconfig \
         ttf-dejavu
