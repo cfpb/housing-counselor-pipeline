@@ -16,11 +16,19 @@ RUN cp ${HOME}/zscaler-root-public.cert /usr/local/share/ca-certificates/zscaler
 COPY . .
 COPY --from=surnet/alpine-wkhtmltopdf:3.22.0-024b2b2-small /bin/wkhtmltopdf /usr/local/bin/wkhtmltopdf
 
+# Runtime dependencies for wkhtmltopdf, per
+# https://github.com/Surnet/docker-wkhtmltopdf#other-images.
 RUN apk update --no-cache && \
     apk upgrade --no-cache && \
     apk add --no-cache \
-        libxrender \
+        ca-certificates \
         fontconfig \
+        freetype \
+        libssl3 \
+        libstdc++ \
+        libx11 \
+        libxext \
+        libxrender \
         ttf-dejavu
 
 RUN pip install --upgrade pip setuptools && \
